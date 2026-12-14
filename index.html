@@ -1326,7 +1326,7 @@
                 </div>
                 <div class="bg-white rounded-2xl p-4 flex items-center gap-4 border border-slate-200/80">
                     <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="clock" class="w-6 h-6"></i>
+                        <i data-lucide="briefcase-business" class="w-6 h-6"></i>
                     </div>
                     <div>
                         <div class="text-xs text-slate-500 font-medium">Vị trí được quản lý (KNL)</div>
@@ -1360,11 +1360,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <h3 class="text-base font-bold text-slate-900">Thống kê Kết quả Học tập & Đánh giá Đào tạo</h3>
-                            <div class="inline-flex rounded-lg bg-hp-surface p-1 text-xs">
-                                <button onclick="toggleDashboardBar('both')" id="bar-btn-both" class="px-2.5 py-1 rounded-md bg-hp-navy text-white font-semibold">Tất cả</button>
-                                <button onclick="toggleDashboardBar('participation')" id="bar-btn-part" class="px-2.5 py-1 rounded-md text-slate-600 font-semibold">Tham gia / Hoàn thành</button>
-                                <button onclick="toggleDashboardBar('passfail')" id="bar-btn-pass" class="px-2.5 py-1 rounded-md text-slate-600 font-semibold">Đạt / Không đạt</button>
-                            </div>
+                            <span class="text-xs text-slate-400">Số liệu lũy kế cập nhật</span>
                         </div>
                         <div class="h-64 relative">
                             <canvas id="resultsBarChart"></canvas>
@@ -1373,20 +1369,20 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 text-center">
                         <div class="p-2.5 rounded-xl bg-blue-50/70">
-                            <div class="text-[11px] text-slate-500">Lượt tham gia</div>
+                            <div class="text-[11px] text-slate-500">Lượt tham gia đào tạo</div>
                             <div class="text-sm sm:text-base font-extrabold text-hp-navy">784.984+</div>
                         </div>
                         <div class="p-2.5 rounded-xl bg-sky-50/70">
-                            <div class="text-[11px] text-slate-500">Lượt hoàn thành</div>
-                            <div class="text-sm sm:text-base font-extrabold text-hp-blue">576.116</div>
+                            <div class="text-[11px] text-slate-500">Tỷ lệ hoàn thành</div>
+                            <div class="text-sm sm:text-base font-extrabold text-hp-blue">76,5%</div>
                         </div>
                         <div class="p-2.5 rounded-xl bg-cyan-50/70">
-                            <div class="text-[11px] text-slate-500">Kết quả Đạt</div>
-                            <div class="text-sm sm:text-base font-extrabold text-hp-cyan">555.020</div>
+                            <div class="text-[11px] text-slate-500">Lượt đánh giá năng lực</div>
+                            <div class="text-sm sm:text-base font-extrabold text-hp-cyan">2.156.705+</div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-rose-50/70">
-                            <div class="text-[11px] text-slate-500">Không đạt</div>
-                            <div class="text-sm sm:text-base font-extrabold text-rose-700">111.802</div>
+                        <div class="p-2.5 rounded-xl bg-indigo-50/70">
+                            <div class="text-[11px] text-slate-500">Vị trí quản lý (KNL)</div>
+                            <div class="text-sm sm:text-base font-extrabold text-indigo-700">6.955+</div>
                         </div>
                     </div>
                 </div>
@@ -1623,7 +1619,7 @@
                             <span class="text-xl font-extrabold text-hp-blue">2.156.705</span>
                         </div>
                         <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
-                            <div class="bg-hp-blue h-full rounded-full" style="width: 88%"></div>
+                            <div class="bg-hp-blue h-full rounded-full" style="width: 42%"></div>
                         </div>
                     </div>
 
@@ -1631,7 +1627,7 @@
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-bold text-slate-500 uppercase">Lớp học tổ chức</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xs">×4,8 lần</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xs">×5,0 lần</span>
                         </div>
                         <div class="text-xs text-slate-400">2023 → 2026</div>
                         <div class="mt-3 flex items-baseline justify-between">
@@ -1640,7 +1636,7 @@
                             <span class="text-xl font-extrabold text-hp-cyan">8.509</span>
                         </div>
                         <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
-                            <div class="bg-hp-cyan h-full rounded-full" style="width: 86%"></div>
+                            <div class="bg-hp-cyan h-full rounded-full" style="width: 90%"></div>
                         </div>
                     </div>
 
@@ -2567,34 +2563,6 @@
                     }
                 });
             }
-        }
-
-        function toggleDashboardBar(filter) {
-            if (!resultsChartInstance) return;
-            ['both', 'part', 'pass'].forEach(k => {
-                const btn = document.getElementById(`bar-btn-${k}`);
-                btn.classList.remove('bg-hp-navy', 'text-white');
-                btn.classList.add('text-slate-600');
-            });
-            const activeKey = filter === 'both' ? 'both' : (filter === 'participation' ? 'part' : 'pass');
-            const activeBtn = document.getElementById(`bar-btn-${activeKey}`);
-            activeBtn.classList.add('bg-hp-navy', 'text-white');
-            activeBtn.classList.remove('text-slate-600');
-
-            if (filter === 'both') {
-                resultsChartInstance.data.labels = ['Tham gia học', 'Hoàn thành', 'Kết quả Đạt', 'Không đạt'];
-                resultsChartInstance.data.datasets[0].data = [784984, 576116, 555020, 111802];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
-            } else if (filter === 'participation') {
-                resultsChartInstance.data.labels = ['Tham gia học', 'Hoàn thành'];
-                resultsChartInstance.data.datasets[0].data = [784984, 576116];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
-            } else {
-                resultsChartInstance.data.labels = ['Kết quả Đạt', 'Không đạt'];
-                resultsChartInstance.data.datasets[0].data = [555020, 111802];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
-            }
-            resultsChartInstance.update();
         }
 
         window.addEventListener('load', initCharts);
