@@ -1290,7 +1290,7 @@
                 </div>
                 <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 col-span-2 sm:col-span-1">
                     <span class="px-2 py-0.5 rounded bg-hp-cyan text-hp-dark text-[10px] font-bold uppercase">Tỷ lệ hoàn thành</span>
-                    <div class="text-2xl sm:text-3xl font-extrabold text-hp-navy mt-2">76%</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-hp-navy mt-2">76,5%</div>
                     <div class="text-xs text-slate-500 mt-1">Toàn hệ thống</div>
                 </div>
             </div>
@@ -1320,7 +1320,7 @@
                         <i data-lucide="layers" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <div class="text-xs text-slate-500 font-medium">Số lượt đào tạo</div>
+                        <div class="text-xs text-slate-500 font-medium">Lượt tham gia đào tạo</div>
                         <div class="text-xl font-extrabold text-slate-900">784.984+</div>
                     </div>
                 </div>
@@ -1329,8 +1329,8 @@
                         <i data-lucide="clock" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <div class="text-xs text-slate-500 font-medium">Thời lượng đào tạo</div>
-                        <div class="text-xl font-extrabold text-slate-900">13.980 <span class="text-xs font-normal text-slate-500">phút</span></div>
+                        <div class="text-xs text-slate-500 font-medium">Vị trí được quản lý (KNL)</div>
+                        <div class="text-xl font-extrabold text-slate-900">6.955+</div>
                     </div>
                 </div>
             </div>
@@ -2174,7 +2174,7 @@
                 highlights: [
                     'Vận hành cụm cân bằng tải Nginx + 05 máy chủ Web IIS phục vụ ~100.000 lượt truy cập/tháng',
                     'Tích hợp JW Player Cloud CDN streaming mượt mà hơn 1.300 video bài giảng',
-                    'Dashboard quản trị trực quan hóa 17.128+ học viên, 752.843+ lượt đào tạo'
+                    'Dashboard quản trị trực quan hóa 17.191+ học viên, 784.984+ lượt tham gia đào tạo'
                 ]
             }
         ];
@@ -2485,11 +2485,11 @@
                 resultsChartInstance = new Chart(resultsCtx, {
                     type: 'bar',
                     data: {
-                        labels: ['Tham gia học', 'Hoàn thành', 'Kết quả Đạt', 'Không đạt'],
+                        labels: ['Lượt tham gia đào tạo'],
                         datasets: [{
                             label: 'Số lượt',
-                            data: [784984, 576116, 555020, 111802],
-                            backgroundColor: ['#003B73', '#004B8D', '#00A8E8', '#991B1B'],
+                            data: [784984],
+                            backgroundColor: ['#003B73'],
                             borderRadius: 8,
                             barThickness: 42
                         }]
@@ -2584,15 +2584,15 @@
             if (filter === 'both') {
                 resultsChartInstance.data.labels = ['Tham gia học', 'Hoàn thành', 'Kết quả Đạt', 'Không đạt'];
                 resultsChartInstance.data.datasets[0].data = [784984, 576116, 555020, 111802];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73', '#004B8D', '#00A8E8', '#991B1B'];
+                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
             } else if (filter === 'participation') {
                 resultsChartInstance.data.labels = ['Tham gia học', 'Hoàn thành'];
                 resultsChartInstance.data.datasets[0].data = [784984, 576116];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73', '#004B8D'];
+                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
             } else {
                 resultsChartInstance.data.labels = ['Kết quả Đạt', 'Không đạt'];
                 resultsChartInstance.data.datasets[0].data = [555020, 111802];
-                resultsChartInstance.data.datasets[0].backgroundColor = ['#00A8E8', '#991B1B'];
+                resultsChartInstance.data.datasets[0].backgroundColor = ['#003B73'];
             }
             resultsChartInstance.update();
         }
